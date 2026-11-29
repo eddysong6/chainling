@@ -43,14 +43,12 @@ export default function RootLayout({
                 <TouchProvider>
                     <TooltipProvider>{children}</TooltipProvider>
                 </TouchProvider>
-                {
-                    <Script
-                        defer
-                        src="/stats.js"
-                        data-website-id="aeab8953-5869-4dd3-b0a9-ddc9cc82cfd4"
-                        strategy="beforeInteractive"
-                    />
-                }
+                <Script
+                    defer
+                    src="https://cloud.umami.is/script.js"
+                    data-website-id="aeab8953-5869-4dd3-b0a9-ddc9cc82cfd4"
+                    strategy="beforeInteractive"
+                />
             </body>
         </html>
     );
