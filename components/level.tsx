@@ -36,6 +36,7 @@ import Word from "./word";
 import { usePrevious } from "@/lib/hooks";
 import RulePopover from "./rule-popover";
 import WordPopover from "./word-popover";
+import { umamiTrack } from "@/lib/analytics";
 
 const SortableButton = forwardRef(
     (
@@ -395,7 +396,7 @@ export default function LevelPage({
                         setCompleted(true);
 
                         if (!completedEventSentRef.current) {
-                            umami.track("level-completed", { levelNum });
+                            umamiTrack("level-completed", { levelNum });
 
                             completedEventSentRef.current = true;
                         }

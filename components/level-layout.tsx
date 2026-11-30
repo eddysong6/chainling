@@ -5,6 +5,7 @@ import Header from "./header";
 import LevelPage from "./level";
 import { useEffect, useState } from "react";
 import { Rule } from "@/lib/rule";
+import { umamiTrack } from "@/lib/analytics";
 
 export default function LevelLayout({
     editor,
@@ -32,14 +33,14 @@ export default function LevelLayout({
     useEffect(() => {
         if (!editor) {
             if (!skeleton) {
-                umami.track("level-started", { levelNum });
+                umamiTrack("level-started", { levelNum });
             }
 
             return;
         }
 
         if (!skeleton) {
-            umami.track("editor-started");
+            umamiTrack("editor-started");
         }
 
         const storedRules = localStorage.getItem("editorRules");

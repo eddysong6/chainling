@@ -19,6 +19,7 @@ import { Field, FieldGroup, FieldLabel } from "./ui/field";
 import { Dispatch, SetStateAction, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Input } from "./ui/input";
+import { umamiTrack } from "@/lib/analytics";
 
 export default function Header({
     editor,
@@ -112,7 +113,7 @@ export default function Header({
                                         onSubmit={(e) => {
                                             e.preventDefault();
 
-                                            umami.track("level-exported");
+                                            umamiTrack("level-exported");
 
                                             setIsCodeCopied(true);
 
@@ -180,7 +181,7 @@ export default function Header({
                                                 .get("levelCode")
                                                 ?.toString()!;
 
-                                            umami.track("level-imported");
+                                            umamiTrack("level-imported");
 
                                             if (action === "import") {
                                                 router.push(
