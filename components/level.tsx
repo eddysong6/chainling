@@ -693,18 +693,16 @@ export default function LevelPage({
                     </Button>
                     {!editor && (levelNumInt === null || levelNumInt >= 5) && (
                         <HybridTooltip>
-                            <div className="sticky mt-auto bottom-0">
-                                <HybridTooltipTrigger asChild>
-                                    <Button
-                                        variant="ghost"
-                                        size="icon"
-                                        // className="md:hidden ml-6"
-                                        className="md:hidden ml-6 mt-6 absolute bottom-0 right-0"
-                                    >
-                                        <InfoIcon />
-                                    </Button>
-                                </HybridTooltipTrigger>
-                            </div>
+                            <HybridTooltipTrigger asChild>
+                                <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    // className="md:hidden ml-6"
+                                    className="md:hidden ml-6 mt-6 absolute bottom-0 right-0"
+                                >
+                                    <InfoIcon />
+                                </Button>
+                            </HybridTooltipTrigger>
                             <HybridTooltipContent
                                 className="w-fit bg-black text-white"
                                 side="left"
